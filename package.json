@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "next": "^14.2.0",
+    "next": "^15.5.18",
     "next-intl": "^3.19.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
@@ -25,4 +25,3 @@
     "typescript": "^5"
   }
 }
-
