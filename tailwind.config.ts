@@ -15,6 +15,8 @@ const config: Config = {
         navy: {
           DEFAULT: "#0a0e27",
           light: "#1a1f3a",
+          deep: "#060918",
+          soft: "#121836",
         },
         amber: {
           DEFAULT: "#d4a574",
@@ -24,13 +26,14 @@ const config: Config = {
         cream: "#f5f1e8",
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'serif'],
-        sans: ['var(--font-sans)', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+      },
+      letterSpacing: {
+        widest2: "0.32em",
       },
     },
   },
   plugins: [],
 };
 export default config;
-
-
