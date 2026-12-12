@@ -38,6 +38,14 @@
   "examples": {
     "title": "Mūsų patirtis",
     "newYear": "Naujieji metai virto įdomiu planavimo seansu, kurio tikslas – pasirinkti kitų metų temą iki vidurnakčio",
+    "iceYear": {
+      "title": "Čiuožimas ant ledo — 2026",
+      "items": [
+        "Mokėmės čiuožti kartu — nuo laikymosi už borto iki slydimo per čiuožyklą",
+        "Pirmasis Gintarės sezonas su baltomis dailiojo čiuožimo pačiūžomis",
+        "Čiuožimas visą žiemą — apsilankymai čiuožykloje nuo 2026 m. sausio iki kovo"
+      ]
+    },
     "teaYear": {
       "title": "Arbatos metai:",
       "items": [

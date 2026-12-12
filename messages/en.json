@@ -38,6 +38,14 @@
   "examples": {
     "title": "Some examples of our experience so far:",
     "newYear": "New Year's Eve transformed into an exciting planning session, with the goal of choosing next year's theme by midnight",
+    "iceYear": {
+      "title": "Ice Skating — 2026",
+      "items": [
+        "Learned to ice skate together, starting at the boards and working up to gliding across the rink",
+        "Gintarė's first season on white figure skates",
+        "Skating through the winter — rink visits from January to March 2026"
+      ]
+    },
     "teaYear": {
       "title": "Tea Year Highlights:",
       "items": [
