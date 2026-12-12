@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl';
-import Reveal from './Reveal';
 
 export default function Rules() {
   const t = useTranslations('rules');
@@ -9,73 +8,57 @@ export default function Rules() {
   const learning = [t('learning.item1'), t('learning.item2'), t('learning.item3')];
 
   return (
-    <section id="rules" className="relative scroll-mt-20 px-6 py-20 md:py-28">
+    <section id="rules" className="scroll-mt-16 px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <Reveal>
-          <div className="mb-14 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow mb-5 flex items-center gap-4">
-                <span className="h-px w-10 bg-amber/40" aria-hidden="true" />
-                {t('core.title')}
-              </p>
-              <h2 className="font-serif text-4xl font-semibold tracking-tight text-cream md:text-5xl">
-                {t('title')}
-              </h2>
-            </div>
-          </div>
-        </Reveal>
+        <h2 className="font-serif text-4xl font-semibold tracking-tight text-cream md:text-5xl">
+          {t('title')}
+        </h2>
 
-        {/* Strict rules */}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <h3 className="mt-16 font-serif text-2xl font-semibold text-amber">
+          {t('core.title')}
+        </h3>
+        <ol className="mt-8 grid gap-x-16 md:grid-cols-2">
           {core.map((rule, i) => (
-            <Reveal key={i} delay={i * 100}>
-              <div className="group glass flex h-full gap-6 rounded-3xl p-7 transition-colors duration-500 hover:border-amber/30 md:p-8">
-                <span className="font-serif text-4xl font-semibold leading-none text-amber/50 transition-colors duration-500 group-hover:text-amber md:text-5xl">
-                  {i + 1}
-                </span>
-                <p className="pt-1 text-base leading-relaxed text-cream/85 md:text-lg">
-                  {rule}
-                </p>
-              </div>
-            </Reveal>
+            <li
+              key={i}
+              className="flex gap-7 border-t border-white/[0.08] py-7"
+            >
+              <span className="font-serif text-3xl font-semibold leading-none text-amber/60">
+                {i + 1}
+              </span>
+              <p className="max-w-prose pt-0.5 text-lg leading-relaxed text-cream/85">
+                {rule}
+              </p>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* Suggestions + learnings */}
-        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-16">
-          <Reveal>
-            <h3 className="mb-6 flex items-center gap-4 font-serif text-2xl font-semibold text-amber-light">
+        <div className="mt-16 grid gap-14 md:grid-cols-2 md:gap-16">
+          <div>
+            <h3 className="font-serif text-2xl font-semibold text-amber">
               {t('suggestions.title')}
-              <span className="hairline flex-1" aria-hidden="true" />
             </h3>
-            <ul className="space-y-5">
+            <ul className="mt-7 space-y-5">
               {suggestions.map((item, i) => (
-                <li key={i} className="flex gap-4 text-base leading-relaxed text-cream/75">
-                  <span className="mt-0.5 shrink-0 text-amber" aria-hidden="true">
-                    →
-                  </span>
-                  <span>{item}</span>
+                <li key={i} className="max-w-prose text-base leading-relaxed text-cream/70">
+                  {item}
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
 
-          <Reveal delay={120}>
-            <h3 className="mb-6 flex items-center gap-4 font-serif text-2xl font-semibold text-amber-light">
+          <div>
+            <h3 className="font-serif text-2xl font-semibold text-amber">
               {t('learning.title')}
-              <span className="hairline flex-1" aria-hidden="true" />
             </h3>
-            <ul className="space-y-5">
+            <ul className="mt-7 space-y-5">
               {learning.map((item, i) => (
-                <li key={i} className="flex gap-4 text-base leading-relaxed text-cream/75">
-                  <span className="mt-1 shrink-0 text-xs text-amber" aria-hidden="true">
-                    ✦
-                  </span>
-                  <span>{item}</span>
+                <li key={i} className="max-w-prose text-base leading-relaxed text-cream/70">
+                  {item}
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

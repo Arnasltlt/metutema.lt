@@ -35,13 +35,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       type: 'website',
       locale: locale === 'lt' ? 'lt_LT' : 'en_US',
-      images: [{ url: '/images/ice/IMG_0001.jpg' }],
+      images: [{ url: '/images/ice/hero.jpg' }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/ice/IMG_0001.jpg'],
+      images: ['/images/ice/hero.jpg'],
     },
   };
 }

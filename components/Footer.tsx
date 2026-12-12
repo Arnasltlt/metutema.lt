@@ -1,30 +1,23 @@
 import { useTranslations } from 'next-intl';
-import Reveal from './Reveal';
 
 export default function Footer() {
   const t = useTranslations('footer');
   const tHero = useTranslations('hero');
 
   return (
-    <footer className="relative px-6 pb-14 pt-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="hairline mb-16" aria-hidden="true" />
+    <footer className="px-6 pb-12 pt-4 md:px-10">
+      <div className="mx-auto max-w-6xl border-t border-white/[0.08] pt-16">
+        <p className="max-w-3xl text-balance font-serif text-3xl font-medium italic leading-snug text-cream/90 md:text-4xl">
+          “{t('closing')}”
+        </p>
 
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow mb-7">{t('subtitle')}</p>
-            <p className="text-balance font-serif text-2xl font-medium italic leading-relaxed text-cream/90 md:text-[2rem] md:leading-snug">
-              “{t('closing')}”
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-16 flex items-center justify-between text-sm text-cream/45">
-          <a href="#top" className="font-serif font-semibold text-cream/70 transition-colors hover:text-amber-light">
+        <div className="mt-16 flex items-baseline justify-between text-sm text-cream/50">
+          <a
+            href="#top"
+            className="font-serif text-base font-semibold text-cream/80 transition-colors hover:text-amber-light"
+          >
             {tHero('title')}
-            <span className="text-amber">.</span>
           </a>
-          <span aria-hidden="true" className="text-amber/50">✦</span>
           <span>{t('subtitle')}</span>
         </div>
       </div>

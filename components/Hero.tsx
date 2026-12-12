@@ -5,71 +5,46 @@ export default function Hero() {
   const tExamples = useTranslations('examples');
 
   return (
-    <section
-      id="top"
-      className="relative flex min-h-[94svh] flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-28 text-center"
-    >
-      {/* Orbit rings behind the title */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%]"
-        aria-hidden="true"
-      >
-        <div className="h-[34rem] w-[34rem] rounded-full border border-amber/[0.09] md:h-[44rem] md:w-[44rem]" />
-        <div className="absolute inset-10 rounded-full border border-amber/[0.06] md:inset-16" />
-        <div className="absolute inset-24 rounded-full border border-dashed border-amber/[0.08] md:inset-36" />
-        <span className="animate-twinkle absolute left-[13%] top-[18%] text-sm text-amber/70">✦</span>
-        <span className="animate-twinkle absolute right-[10%] top-[30%] text-xs text-amber/50 [animation-delay:1.2s]">✦</span>
-        <span className="animate-twinkle absolute bottom-[16%] left-[22%] text-xs text-cream/40 [animation-delay:2.1s]">✦</span>
+    <section id="top" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
+      {/* Cover photograph */}
+      <div className="absolute inset-0" aria-hidden="true">
+        <img
+          src="/images/ice/hero.jpg"
+          alt=""
+          className="cover-photo h-full w-full object-cover object-[38%_center]"
+        />
+        {/* Duotone wash into the page's midnight */}
+        <div className="absolute inset-0 bg-navy-deep/35 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f24] via-[#0a0f24]/25 to-[#0a0f24]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f24]/55 via-transparent to-transparent" />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center">
-        {/* Current theme */}
-        <a
-          href="#years"
-          className="rise-in group mb-9 inline-flex items-center gap-2.5 rounded-full border border-amber/25 bg-amber/[0.07] py-1.5 pl-3 pr-4 text-sm font-medium text-amber-light backdrop-blur-sm transition-all hover:border-amber/50 hover:bg-amber/[0.12]"
-          style={{ animationDelay: '0.05s' }}
-        >
-          <span aria-hidden="true">⛸️</span>
-          {tExamples('iceYear.title')}
-          <span
-            className="text-amber/70 transition-transform duration-300 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          >
-            →
-          </span>
-        </a>
-
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-40 md:px-10 md:pb-20">
         <h1
-          className="rise-in font-serif text-7xl font-bold leading-[0.95] tracking-tight text-cream md:text-9xl"
+          className="cover-rise font-serif text-[clamp(4.2rem,13vw,11rem)] font-semibold leading-[0.92] tracking-tight text-cream"
           style={{ animationDelay: '0.15s' }}
         >
           {t('title')}
-          <span className="text-amber">.</span>
         </h1>
 
-        <p
-          className="rise-in mt-7 max-w-xl text-balance text-lg leading-relaxed text-cream/75 md:text-xl"
-          style={{ animationDelay: '0.3s' }}
+        <div
+          className="cover-rise mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+          style={{ animationDelay: '0.4s' }}
         >
-          {t('subtitle')}
-        </p>
+          <p className="max-w-md text-balance text-lg leading-relaxed text-cream/85 md:text-xl">
+            {t('subtitle')}
+          </p>
 
-        <a
-          href="#concept"
-          className="rise-in mt-11 inline-flex items-center gap-2.5 rounded-full bg-amber px-7 py-3 text-sm font-semibold text-navy-deep shadow-lg shadow-amber/25 transition-all hover:-translate-y-0.5 hover:bg-amber-light hover:shadow-xl hover:shadow-amber/30"
-          style={{ animationDelay: '0.45s' }}
-        >
-          {t('cta')}
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-
-      {/* Scroll cue */}
-      <div
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
-        aria-hidden="true"
-      >
-        <span className="animate-cue block h-9 w-px bg-gradient-to-b from-transparent via-amber/60 to-amber/10" />
+          <a
+            href="#years"
+            className="group inline-flex items-baseline gap-3 text-base text-cream/85 transition-colors hover:text-cream"
+          >
+            <span aria-hidden="true">⛸️</span>
+            <span className="font-serif text-xl italic text-amber-light underline decoration-amber/40 underline-offset-8 transition-colors group-hover:decoration-amber">
+              {tExamples('iceYear.title')}
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   );
