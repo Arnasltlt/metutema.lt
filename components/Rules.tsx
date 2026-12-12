@@ -1,100 +1,83 @@
-'use client';
-
-import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import Reveal from './Reveal';
 
 export default function Rules() {
   const t = useTranslations('rules');
-  const [activeTab, setActiveTab] = useState(0);
 
-  const sections = [
-    {
-      id: 'core',
-      title: t('core.title'),
-      items: [
-        t('core.rule1'),
-        t('core.rule2'),
-        t('core.rule3'),
-        t('core.rule4'),
-      ],
-      color: 'amber'
-    },
-    {
-      id: 'suggestions',
-      title: t('suggestions.title'),
-      items: [
-        t('suggestions.sug1'),
-        t('suggestions.sug2'),
-        t('suggestions.sug3'),
-      ],
-      color: 'amber-light'
-    },
-    {
-      id: 'learning',
-      title: t('learning.title'),
-      items: [
-        t('learning.item1'),
-        t('learning.item2'),
-        t('learning.item3'),
-      ],
-      color: 'amber-dark'
-    }
-  ];
+  const core = [t('core.rule1'), t('core.rule2'), t('core.rule3'), t('core.rule4')];
+  const suggestions = [t('suggestions.sug1'), t('suggestions.sug2'), t('suggestions.sug3')];
+  const learning = [t('learning.item1'), t('learning.item2'), t('learning.item3')];
 
   return (
-    <section className="px-6 py-24 bg-navy-light/20 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-amber/5 rounded-full blur-[120px] pointer-events-none"></div>
+    <section id="rules" className="relative scroll-mt-20 px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <div className="mb-14 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow mb-5 flex items-center gap-4">
+                <span className="h-px w-10 bg-amber/40" aria-hidden="true" />
+                {t('core.title')}
+              </p>
+              <h2 className="font-serif text-4xl font-semibold tracking-tight text-cream md:text-5xl">
+                {t('title')}
+              </h2>
+            </div>
+          </div>
+        </Reveal>
 
-      <div className="max-w-5xl mx-auto relative z-10">
-        <h2 className="text-4xl md:text-5xl font-serif text-amber mb-16 text-center tracking-tight">
-          {t('title')}
-        </h2>
-
-        {/* Tab Switcher */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
-          {sections.map((section, index) => (
-            <button
-              key={section.id}
-              onClick={() => setActiveTab(index)}
-              className={`px-8 py-3 rounded-full border transition-all duration-300 font-medium text-sm md:text-base ${activeTab === index
-                  ? 'bg-amber text-navy border-amber shadow-lg shadow-amber/20'
-                  : 'bg-transparent text-amber/60 border-amber/20 hover:border-amber/40 hover:text-amber'
-                }`}
-            >
-              {section.title}
-            </button>
+        {/* Strict rules */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {core.map((rule, i) => (
+            <Reveal key={i} delay={i * 100}>
+              <div className="group glass flex h-full gap-6 rounded-3xl p-7 transition-colors duration-500 hover:border-amber/30 md:p-8">
+                <span className="font-serif text-4xl font-semibold leading-none text-amber/50 transition-colors duration-500 group-hover:text-amber md:text-5xl">
+                  {i + 1}
+                </span>
+                <p className="pt-1 text-base leading-relaxed text-cream/85 md:text-lg">
+                  {rule}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Content Area */}
-        <div className="min-h-[400px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            {sections[activeTab].items.map((item, index) => (
-              <div
-                key={index}
-                className="glass p-8 rounded-2xl glass-hover group"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-lg bg-amber/10 flex items-center justify-center shrink-0 border border-amber/20 group-hover:border-amber/40 transition-colors">
-                    <span className="text-amber font-serif text-lg">{index + 1}</span>
-                  </div>
-                  <p className="text-cream/80 leading-relaxed pt-0.5">
-                    {item}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Suggestions + learnings */}
+        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-16">
+          <Reveal>
+            <h3 className="mb-6 flex items-center gap-4 font-serif text-2xl font-semibold text-amber-light">
+              {t('suggestions.title')}
+              <span className="hairline flex-1" aria-hidden="true" />
+            </h3>
+            <ul className="space-y-5">
+              {suggestions.map((item, i) => (
+                <li key={i} className="flex gap-4 text-base leading-relaxed text-cream/75">
+                  <span className="mt-0.5 shrink-0 text-amber" aria-hidden="true">
+                    →
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
 
-        {/* Decorative elements */}
-        <div className="mt-20 text-center">
-          <div className="inline-block p-1 rounded-full bg-gradient-to-r from-transparent via-amber/20 to-transparent w-full max-w-md"></div>
+          <Reveal delay={120}>
+            <h3 className="mb-6 flex items-center gap-4 font-serif text-2xl font-semibold text-amber-light">
+              {t('learning.title')}
+              <span className="hairline flex-1" aria-hidden="true" />
+            </h3>
+            <ul className="space-y-5">
+              {learning.map((item, i) => (
+                <li key={i} className="flex gap-4 text-base leading-relaxed text-cream/75">
+                  <span className="mt-1 shrink-0 text-xs text-amber" aria-hidden="true">
+                    ✦
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </div>
     </section>
   );
 }
-
-

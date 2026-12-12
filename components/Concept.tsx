@@ -1,82 +1,77 @@
 import { useTranslations } from 'next-intl';
+import Reveal from './Reveal';
 
 export default function Concept() {
   const t = useTranslations('concept');
 
+  const points = [t('point1'), t('point2')];
+
   return (
-    <section className="relative overflow-hidden flex flex-col md:flex-row min-h-[90vh]">
-
-      {/* LEFT SIDE: The Observation (Darker, Muted) */}
-      <div className="w-full md:w-1/2 bg-navy px-8 py-20 flex flex-col justify-center relative border-r border-white/5">
-        <div className="max-w-xl mx-auto md:mr-12 lg:mr-24 space-y-16">
-
-          <div className="opacity-80">
-            <h2 className="text-3xl md:text-4xl font-serif text-cream mb-8 tracking-tight">
-              {t('intro')}
-            </h2>
-            <div className="h-0.5 w-16 bg-cream/20"></div>
-          </div>
-
-          <div className="space-y-12">
-            {/* Point 1 */}
-            <div className="relative pl-8 border-l border-white/10">
-              <span className="absolute -left-[5px] top-0 w-2.5 h-2.5 bg-navy border border-white/30 rounded-full"></span>
-              <p className="text-lg md:text-xl text-cream/70 leading-relaxed font-light">
-                {t('point1')}
-              </p>
-            </div>
-
-            {/* Point 2 */}
-            <div className="relative pl-8 border-l border-white/10">
-              <span className="absolute -left-[5px] top-0 w-2.5 h-2.5 bg-navy border border-white/30 rounded-full"></span>
-              <p className="text-lg md:text-xl text-cream/70 leading-relaxed font-light">
-                {t('point2')}
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      {/* RIGHT SIDE: The Solution (Amber, Glowing) */}
-      <div className="w-full md:w-1/2 bg-navy-light relative px-8 py-20 flex flex-col justify-center overflow-hidden">
-
-        {/* Ambient Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber/5 rounded-full blur-[100px] pointer-events-none"></div>
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-amber/5 via-transparent to-transparent opacity-50"></div>
-
-        <div className="max-w-xl mx-auto md:ml-12 lg:ml-24 relative z-10">
-
-          <div className="inline-flex items-center gap-3 mb-8 animate-slow-glow">
-            <div className="w-12 h-12 rounded-full border border-amber/40 flex items-center justify-center bg-amber/10">
-              <div className="w-2 h-2 bg-amber rounded-full shadow-[0_0_10px_2px_rgba(212,165,116,0.5)]"></div>
-            </div>
-            <span className="text-amber font-serif text-xl tracking-widest uppercase opacity-80">The Shift</span>
-          </div>
-
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-amber mb-8 leading-tight glow-amber">
-            {t('solution')}
-          </h2>
-
-          <p className="text-2xl md:text-3xl text-cream/90 font-serif leading-relaxed mb-12 italic">
-            "{t('idea')}"
+    <section id="concept" className="relative scroll-mt-20 px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <p className="eyebrow mb-5 flex items-center gap-4">
+            <span className="h-px w-10 bg-amber/40" aria-hidden="true" />
+            {t('title')}
           </p>
+        </Reveal>
 
-          <div className="glass p-8 rounded-xl border-amber/20 bg-navy/30 backdrop-blur-sm">
-            <p className="text-lg text-cream/80 leading-relaxed">
-              {t('vision')}
-            </p>
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* The problem */}
+          <div className="lg:col-span-5">
+            <Reveal>
+              <h2 className="text-balance font-serif text-3xl font-semibold leading-snug text-cream md:text-4xl">
+                {t('intro')}
+              </h2>
+            </Reveal>
+
+            <div className="mt-10 space-y-8">
+              {points.map((point, i) => (
+                <Reveal key={i} delay={i * 120}>
+                  <div className="flex gap-5">
+                    <span className="font-serif text-sm font-semibold tracking-widest text-amber/70">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p className="border-l border-white/10 pl-5 text-base leading-relaxed text-cream/70 md:text-lg">
+                      {point}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
 
+          {/* The solution */}
+          <Reveal delay={150} className="lg:col-span-7">
+            <div className="glass relative overflow-hidden rounded-3xl p-8 md:p-12">
+              <div
+                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber/10 blur-[90px]"
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <div className="mb-7 flex items-center gap-3" aria-hidden="true">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-amber/40 bg-amber/10">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber shadow-[0_0_10px_2px_rgba(212,165,116,0.55)]" />
+                  </span>
+                  <span className="hairline flex-1" />
+                </div>
+
+                <h3 className="font-serif text-3xl font-semibold leading-tight text-amber md:text-[2.6rem] md:leading-[1.15]">
+                  {t('solution')}
+                </h3>
+
+                <p className="mt-6 font-serif text-xl italic leading-relaxed text-cream/90 md:text-2xl">
+                  “{t('idea')}”
+                </p>
+
+                <p className="mt-7 border-t border-white/[0.08] pt-6 text-base leading-relaxed text-cream/70 md:text-lg">
+                  {t('vision')}
+                </p>
+              </div>
+            </div>
+          </Reveal>
         </div>
-
-        {/* Celestial decorations */}
-        <div className="absolute top-10 right-10 text-amber/20 animate-pulse">✦</div>
-        <div className="absolute bottom-20 left-20 text-amber/10 text-xl animate-float">★</div>
       </div>
-
     </section>
   );
 }
-
-

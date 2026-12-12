@@ -2,24 +2,75 @@
 
 import { useTranslations } from 'next-intl';
 import { InstagramEmbed } from 'react-social-media-embed';
+import Reveal from './Reveal';
+
+function Gallery({ images, label }: { images: string[]; label: string }) {
+  const spans = [
+    'col-span-2 row-span-2',
+    'col-span-2',
+    'col-span-1',
+    'col-span-1',
+  ];
+  return (
+    <div className="grid aspect-[4/3] grid-cols-4 grid-rows-2 gap-3 md:gap-4">
+      {images.map((src, idx) => (
+        <figure
+          key={src}
+          className={`group relative overflow-hidden rounded-2xl border border-white/[0.07] shadow-lg shadow-black/30 ${spans[idx]}`}
+        >
+          <img
+            src={src}
+            alt={`${label} ${idx + 1}`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/35 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+            aria-hidden="true"
+          />
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function YearHeader({ emoji, title }: { emoji: string; title: string }) {
+  return (
+    <div className="mb-9 flex items-center gap-5">
+      <span
+        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-amber/25 bg-amber/[0.07] text-2xl shadow-lg shadow-black/20"
+        aria-hidden="true"
+      >
+        {emoji}
+      </span>
+      <h3 className="font-serif text-3xl font-semibold tracking-tight text-cream md:text-4xl">
+        {title}
+      </h3>
+      <span className="hairline hidden flex-1 sm:block" aria-hidden="true" />
+    </div>
+  );
+}
+
+function Highlights({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-4">
+      {items.map((item, i) => (
+        <li
+          key={i}
+          className="flex gap-4 border-b border-white/[0.06] pb-4 text-base leading-relaxed text-cream/85 last:border-b-0 last:pb-0 md:text-lg"
+        >
+          <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Examples() {
   const t = useTranslations('examples');
 
-  const iceItems = [
-    t('iceYear.items.0'),
-    t('iceYear.items.1'),
-    t('iceYear.items.2'),
-  ];
-
-  const teaItems = [
-    t('teaYear.items.0'),
-    t('teaYear.items.1'),
-    t('teaYear.items.2'),
-    t('teaYear.items.3'),
-    t('teaYear.items.4'),
-  ];
-
+  const iceItems = [t('iceYear.items.0'), t('iceYear.items.1'), t('iceYear.items.2')];
   const spaceItems = [
     t('spaceYear.items.0'),
     t('spaceYear.items.1'),
@@ -28,132 +79,97 @@ export default function Examples() {
     t('spaceYear.items.4'),
     t('spaceYear.items.5'),
   ];
+  const teaItems = [
+    t('teaYear.items.0'),
+    t('teaYear.items.1'),
+    t('teaYear.items.2'),
+    t('teaYear.items.3'),
+    t('teaYear.items.4'),
+  ];
 
   return (
-    <section className="px-6 py-24 max-w-6xl mx-auto">
-      <h2 className="text-4xl md:text-5xl font-serif text-amber mb-8 text-center">
-        {t('title')}
-      </h2>
-
-      <p className="text-lg text-cream/80 mb-16 text-center italic max-w-2xl mx-auto">
-        {t('newYear')}
-      </p>
-
-      <div className="space-y-24">
-        {/* Ice Skating Year - Split Layout (Text Left | Gallery Right) */}
-        <div className="grid lg:grid-cols-2 gap-12 items-stretch">
-
-          {/* List Content */}
-          <div className="p-8 md:p-10 bg-navy-light/30 rounded-3xl border border-amber/20 relative overflow-hidden group hover:border-amber/30 transition-colors flex flex-col justify-center">
-            <div className="absolute top-0 right-0 p-6 opacity-10 text-7xl rotate-12 pointer-events-none">⛸️</div>
-            <h3 className="text-3xl md:text-4xl font-serif text-amber mb-8 relative z-10">
-              {t('iceYear.title')}
-            </h3>
-            <ul className="space-y-4 relative z-10">
-              {iceItems.map((item, index) => (
-                <li key={index} className="text-cream/90 text-lg flex items-start">
-                  <span className="text-amber mr-4 mt-1.5">•</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+    <section id="years" className="relative scroll-mt-20 px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <div className="mb-16 max-w-3xl md:mb-20">
+            <h2 className="text-balance font-serif text-4xl font-semibold tracking-tight text-cream md:text-5xl">
+              {t('title')}
+            </h2>
+            <p className="mt-5 text-lg italic leading-relaxed text-cream/65">
+              {t('newYear')}
+            </p>
           </div>
+        </Reveal>
 
-          {/* Image Gallery */}
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              '/images/ice/IMG_0001.jpg',
-              '/images/ice/IMG_0002.jpg',
-              '/images/ice/IMG_0003.jpg',
-              '/images/ice/IMG_0004.jpg'
-            ].map((src, idx) => (
-              <div key={idx} className="aspect-square relative rounded-3xl overflow-hidden border border-amber/10 group/img shadow-xl shadow-black/20">
-                <img
-                  src={src}
-                  alt={`Ice skating year memory ${idx + 1}`}
-                  className="object-cover w-full h-full group-hover/img:scale-110 transition-transform duration-1000"
+        <div className="space-y-24 md:space-y-32">
+          {/* Ice Skating — 2026 */}
+          <article>
+            <Reveal>
+              <YearHeader emoji="⛸️" title={t('iceYear.title')} />
+            </Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Reveal>
+                <Highlights items={iceItems} />
+              </Reveal>
+              <Reveal delay={120}>
+                <Gallery
+                  label="Ice skating year memory"
+                  images={[
+                    '/images/ice/IMG_0001.jpg',
+                    '/images/ice/IMG_0002.jpg',
+                    '/images/ice/IMG_0003.jpg',
+                    '/images/ice/IMG_0004.jpg',
+                  ]}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity"></div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-
-        {/* Tea Year - Split Layout (Text Left | Gallery Right) */}
-        <div className="grid lg:grid-cols-2 gap-12 items-stretch">
-
-          {/* List Content */}
-          <div className="p-8 md:p-10 bg-navy-light/30 rounded-3xl border border-amber/20 relative overflow-hidden group hover:border-amber/30 transition-colors flex flex-col justify-center">
-            <div className="absolute top-0 right-0 p-6 opacity-10 text-7xl rotate-12 pointer-events-none">🍵</div>
-            <h3 className="text-3xl md:text-4xl font-serif text-amber mb-8 relative z-10">
-              {t('teaYear.title')}
-            </h3>
-            <ul className="space-y-4 relative z-10">
-              {teaItems.map((item, index) => (
-                <li key={index} className="text-cream/90 text-lg flex items-start">
-                  <span className="text-amber mr-4 mt-1.5">•</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Image Gallery */}
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              '/images/tea/IMG_4793.jpg',
-              '/images/tea/IMG_7158.jpg',
-              '/images/tea/IMG_7159.jpg',
-              '/images/tea/IMG_7164.jpg'
-            ].map((src, idx) => (
-              <div key={idx} className="aspect-square relative rounded-3xl overflow-hidden border border-amber/10 group/img shadow-xl shadow-black/20">
-                <img
-                  src={src}
-                  alt={`Tea year memory ${idx + 1}`}
-                  className="object-cover w-full h-full group-hover/img:scale-110 transition-transform duration-1000"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/40 to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity"></div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-
-        {/* Space Year - Split Layout (Visuals Left | Text Right) */}
-        <div className="grid lg:grid-cols-2 gap-12 items-stretch">
-
-          {/* Social Embed (Order 2 on mobile, Order 1 on desktop) */}
-          <div className="flex justify-center items-center order-2 lg:order-1">
-            <div className="rounded-3xl overflow-hidden border border-amber/20 shadow-2xl shadow-amber/5 bg-navy/40 backdrop-blur-sm p-1">
-              <InstagramEmbed
-                url="https://www.instagram.com/p/DS4UHCjiH_Y/?img_index=1"
-                width={328}
-                captioned
-              />
+              </Reveal>
             </div>
-          </div>
+          </article>
 
-          {/* List Content (Order 1 on mobile, Order 2 on desktop) */}
-          <div className="p-8 md:p-10 bg-navy-light/30 rounded-3xl border border-amber/20 relative overflow-hidden group hover:border-amber/30 transition-colors flex flex-col justify-center order-1 lg:order-2">
-            <div className="absolute top-0 right-0 p-6 opacity-10 text-7xl -rotate-12 pointer-events-none">🚀</div>
-            <h3 className="text-3xl md:text-4xl font-serif text-amber mb-8 relative z-10">
-              {t('spaceYear.title')}
-            </h3>
-            <ul className="space-y-4 relative z-10">
-              {spaceItems.map((item, index) => (
-                <li key={index} className="text-cream/90 text-lg flex items-start">
-                  <span className="text-amber mr-4 mt-1.5">•</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Space Year */}
+          <article>
+            <Reveal>
+              <YearHeader emoji="🚀" title={t('spaceYear.title')} />
+            </Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Reveal className="order-2 lg:order-1">
+                <div className="glass mx-auto w-fit max-w-full overflow-hidden rounded-3xl p-2">
+                  <InstagramEmbed
+                    url="https://www.instagram.com/p/DS4UHCjiH_Y/?img_index=1"
+                    width={340}
+                    captioned
+                  />
+                </div>
+              </Reveal>
+              <Reveal delay={120} className="order-1 lg:order-2">
+                <Highlights items={spaceItems} />
+              </Reveal>
+            </div>
+          </article>
 
+          {/* Tea Year */}
+          <article>
+            <Reveal>
+              <YearHeader emoji="🍵" title={t('teaYear.title')} />
+            </Reveal>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Reveal>
+                <Highlights items={teaItems} />
+              </Reveal>
+              <Reveal delay={120}>
+                <Gallery
+                  label="Tea year memory"
+                  images={[
+                    '/images/tea/IMG_4793.jpg',
+                    '/images/tea/IMG_7158.jpg',
+                    '/images/tea/IMG_7159.jpg',
+                    '/images/tea/IMG_7164.jpg',
+                  ]}
+                />
+              </Reveal>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   );
 }
-
-

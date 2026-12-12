@@ -1,44 +1,76 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
 
 export default function Hero() {
   const t = useTranslations('hero');
-  const tLang = useTranslations('language');
-  const pathname = usePathname();
-  const currentLocale = pathname.split('/')[1] || 'lt';
-  const otherLocale = currentLocale === 'lt' ? 'en' : 'lt';
-  const otherPath = pathname.replace(`/${currentLocale}`, `/${otherLocale}`);
+  const tExamples = useTranslations('examples');
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center px-6 py-20 relative">
-      {/* Language switcher */}
-      <div className="absolute top-8 right-8">
-        <Link
-          href={otherPath}
-          className="text-amber hover:text-amber-light transition-colors text-sm font-medium"
-        >
-          {tLang('switch')}
-        </Link>
+    <section
+      id="top"
+      className="relative flex min-h-[94svh] flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-28 text-center"
+    >
+      {/* Orbit rings behind the title */}
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%]"
+        aria-hidden="true"
+      >
+        <div className="h-[34rem] w-[34rem] rounded-full border border-amber/[0.09] md:h-[44rem] md:w-[44rem]" />
+        <div className="absolute inset-10 rounded-full border border-amber/[0.06] md:inset-16" />
+        <div className="absolute inset-24 rounded-full border border-dashed border-amber/[0.08] md:inset-36" />
+        <span className="animate-twinkle absolute left-[13%] top-[18%] text-sm text-amber/70">✦</span>
+        <span className="animate-twinkle absolute right-[10%] top-[30%] text-xs text-amber/50 [animation-delay:1.2s]">✦</span>
+        <span className="animate-twinkle absolute bottom-[16%] left-[22%] text-xs text-cream/40 [animation-delay:2.1s]">✦</span>
       </div>
 
-      {/* Main title */}
-      <h1 className="text-6xl md:text-8xl font-serif text-amber mb-6 text-center font-bold tracking-tight">
-        {t('title')}
-      </h1>
+      <div className="relative z-10 flex flex-col items-center">
+        {/* Current theme */}
+        <a
+          href="#years"
+          className="rise-in group mb-9 inline-flex items-center gap-2.5 rounded-full border border-amber/25 bg-amber/[0.07] py-1.5 pl-3 pr-4 text-sm font-medium text-amber-light backdrop-blur-sm transition-all hover:border-amber/50 hover:bg-amber/[0.12]"
+          style={{ animationDelay: '0.05s' }}
+        >
+          <span aria-hidden="true">⛸️</span>
+          {tExamples('iceYear.title')}
+          <span
+            className="text-amber/70 transition-transform duration-300 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            →
+          </span>
+        </a>
 
-      {/* Subtitle */}
-      <p className="text-xl md:text-2xl text-cream/90 max-w-2xl text-center mb-12 leading-relaxed">
-        {t('subtitle')}
-      </p>
+        <h1
+          className="rise-in font-serif text-7xl font-bold leading-[0.95] tracking-tight text-cream md:text-9xl"
+          style={{ animationDelay: '0.15s' }}
+        >
+          {t('title')}
+          <span className="text-amber">.</span>
+        </h1>
 
-      {/* Decorative elements */}
-      <div className="absolute top-1/4 left-10 w-2 h-2 bg-amber/30 rounded-full animate-pulse"></div>
-      <div className="absolute top-1/3 right-20 w-1 h-1 bg-amber/40 rounded-full animate-pulse delay-300"></div>
-      <div className="absolute bottom-1/4 left-1/4 w-1.5 h-1.5 bg-amber/20 rounded-full animate-pulse delay-700"></div>
+        <p
+          className="rise-in mt-7 max-w-xl text-balance text-lg leading-relaxed text-cream/75 md:text-xl"
+          style={{ animationDelay: '0.3s' }}
+        >
+          {t('subtitle')}
+        </p>
+
+        <a
+          href="#concept"
+          className="rise-in mt-11 inline-flex items-center gap-2.5 rounded-full bg-amber px-7 py-3 text-sm font-semibold text-navy-deep shadow-lg shadow-amber/25 transition-all hover:-translate-y-0.5 hover:bg-amber-light hover:shadow-xl hover:shadow-amber/30"
+          style={{ animationDelay: '0.45s' }}
+        >
+          {t('cta')}
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      {/* Scroll cue */}
+      <div
+        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
+        aria-hidden="true"
+      >
+        <span className="animate-cue block h-9 w-px bg-gradient-to-b from-transparent via-amber/60 to-amber/10" />
+      </div>
     </section>
   );
 }
-
